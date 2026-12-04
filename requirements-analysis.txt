@@ -1,0 +1,11 @@
+# Dependencies for the analysis pipeline (src/, scripts/, notebook).
+# requirements.txt stays minimal for the Hugging Face Streamlit app.
+pandas>=2.2
+numpy>=1.26
+scipy>=1.11
+scikit-learn>=1.5
+xgboost>=2.1
+matplotlib>=3.8
+seaborn>=0.13
+shap>=0.46
+jupyter
