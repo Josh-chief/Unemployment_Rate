@@ -77,7 +77,7 @@ def diebold_mariano(preds, model, baseline="Naive (last value)", horizon=1):
     """
     a = preds[preds["Model"] == model].set_index(["Code", "Year"])
     b = preds[preds["Model"] == baseline].set_index(["Code", "Year"])
-    j = a.join(b, lsuffix="_m", rsuffix="_b", how="inner")
+    j = a.merge(b, left_index=True, right_index=True, suffixes=("_m", "_b"))
     d = ((j["Actual_m"] - j["Pred_m"]) ** 2 - (j["Actual_b"] - j["Pred_b"]) ** 2)
     d = d.groupby(level="Year").mean().to_numpy()
 
@@ -99,7 +99,7 @@ def bootstrap_skill_ci(preds, model, baseline="Naive (last value)", n_boot=2000,
     rng = np.random.default_rng(seed)
     a = preds[preds["Model"] == model].set_index(["Code", "Year"])
     b = preds[preds["Model"] == baseline].set_index(["Code", "Year"])
-    j = a.join(b, lsuffix="_m", rsuffix="_b", how="inner").reset_index()
+    j = a.merge(b, left_index=True, right_index=True, suffixes=("_m", "_b")).reset_index()
     j["se_m"] = (j["Actual_m"] - j["Pred_m"]) ** 2
     j["se_b"] = (j["Actual_b"] - j["Pred_b"]) ** 2
     per_c = j.groupby("Code")[["se_m", "se_b"]].agg(["sum", "count"])
