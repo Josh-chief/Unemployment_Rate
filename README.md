@@ -1,6 +1,5 @@
 ---
 title: Unemployment
-emoji: 
 colorFrom: blue
 colorTo: green
 sdk: streamlit
@@ -14,7 +13,7 @@ pinned: false
 
 **An empirical comparison of machine learning and statistical baselines for early prediction of national unemployment rates, evaluated by rolling-origin backtesting from 2010 to 2024.**
 
-Joshua Ngumi · Thesis project
+Joshua Ngumi · Project
 Live dashboard: [huggingface.co/spaces/joshif/Unemployment](https://huggingface.co/spaces/joshif/Unemployment)
 
 ---
