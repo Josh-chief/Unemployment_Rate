@@ -1,10 +1,10 @@
 ---
 title: Unemployment
-emoji: 📊
+emoji: 
 colorFrom: blue
 colorTo: green
 sdk: streamlit
-sdk_version: "1.52.2"
+sdk_version: "1.39.0"
 python_version: "3.10"
 app_file: app.py
 pinned: false
@@ -14,7 +14,7 @@ pinned: false
 
 **An empirical comparison of machine learning and statistical baselines for early prediction of national unemployment rates, evaluated by rolling-origin backtesting from 2010 to 2024.**
 
-Joshua Ngumi · Strathmore University · Thesis project
+Joshua Ngumi · Thesis project
 Live dashboard: [huggingface.co/spaces/joshif/Unemployment](https://huggingface.co/spaces/joshif/Unemployment)
 
 ---
@@ -46,7 +46,7 @@ This repository answers that question with a deliberately strict protocol:
 ### One year ahead (h = 1), test years 2010–2024
 
 | Model | RMSE | MAE | MASE | Skill vs naive | 95% CI (cluster bootstrap) | DM p-value |
-|---|---:|---:|---:|---:|---|---:|
+| --- | ---: | ---: | ---: | ---: | --- | ---: |
 | Elastic Net (change) | **0.983** | **0.586** | **0.984** | **+1.3%** | [−2.1%, +4.9%] | 0.76 |
 | Elastic Net (level) | 0.983 | 0.590 | 0.990 | +1.2% | [−2.1%, +4.8%] | 0.77 |
 | Random Forest (change) | 0.995 | 0.598 | 1.004 | +0.0% | [−3.6%, +3.6%] | 0.99 |
@@ -59,7 +59,7 @@ This repository answers that question with a deliberately strict protocol:
 ### Two years ahead (h = 2)
 
 | Model | RMSE | Skill vs naive | 95% CI | DM p-value |
-|---|---:|---:|---|---:|
+| --- | ---: | ---: | --- | ---: |
 | Elastic Net (change) | **1.611** | **+0.5%** | [−2.1%, +2.9%] | 0.88 |
 | *Naive (last value)* | *1.619* | — | — | — |
 | Random Forest (change) | 1.626 | −0.4% | [−4.0%, +2.7%] | 0.92 |
@@ -80,7 +80,7 @@ For each test year *T* and horizon *h* ∈ {1, 2}, every model is trained only o
 ### Models
 
 | Family | Model | Description |
-|---|---|---|
+| --- | --- | --- |
 | Benchmarks | Naive | Last observed value (random walk) |
 | | Drift | Last value plus the country's mean yearly change over the last 10 years |
 | | AR(1) per country | Separate OLS AR(1) for each country, iterated *h* steps, with the coefficient clipped to [−1, 1] |
@@ -100,7 +100,7 @@ Forecasts for different countries in the same year are not independent, because 
 Each item below fixes a problem found in the first version of the analysis. Each one inflated the apparent performance of ML.
 
 | Problem in the original pipeline | Effect | Correction |
-|---|---|---|
+| --- | --- | --- |
 | Target winsorised to the 5th/95th percentile | Changed the ground truth the models were scored against (e.g. South Africa 2024: 33.2% → 17.4%) | The target is never capped |
 | 49 World Bank aggregates (World, SSA, IDA, …) kept as rows | Weighted averages of countries counted as extra observations | Aggregates removed, leaving 187 countries |
 | Edge gaps back-filled with flat lines | Invented history before a series begins | Only interior gaps are interpolated |
@@ -150,24 +150,9 @@ results/
   h1/, h2/            Predictions and metrics for each horizon
   figures/            Figures generated from the results
 Unemployment_Rates.ipynb   Thesis notebook: CRISP-DM data understanding, EDA, original models
-app.py, dashboard/         Streamlit dashboard (deployed on Hugging Face Spaces)
-dashboard_data/            Notebook results the dashboard displays (built, then verified)
-scripts/build_dashboard_data.py   Rebuilds dashboard_data/ from the notebook's pipeline and saved models
-scripts/verify_dashboard.py       Checks the dashboard against the notebook
+app.py                     Streamlit dashboard (deployed on Hugging Face Spaces)
 Unemployment_Rate_Dataset.csv   World Bank WDI extract, SL.UEM.TOTL.ZS
 ```
-
-## Dashboard
-
-The [live dashboard](https://huggingface.co/spaces/joshif/Unemployment) shows no hand-typed numbers. After re-running the notebook:
-
-```bash
-python scripts/build_dashboard_data.py   # repeats the notebook's preparation, loads its saved models, writes dashboard_data/
-python scripts/verify_dashboard.py       # compares the site with the notebook's outputs, artefacts and rendered pages
-streamlit run app.py
-```
-
-`verify_dashboard.py` exits non-zero if any number on the site disagrees with the notebook. The result is shown on the site's About page.
 
 ## Limitations
 
@@ -177,7 +162,7 @@ These are stated plainly because they define where the next contribution lies.
 - **The features are univariate.** Only each country's own unemployment history is used. Macro covariates (GDP growth, inflation, labour-force participation) and real-time vintages are not yet included.
 - **Interior interpolation is applied to the full panel before splitting.** A gap just before an origin can therefore be filled using an observation from after it. This affects few rows, but it is a small look-ahead that a strictly real-time design would remove.
 - **Statistical power is limited by the number of years.** The DM test uses 15 yearly observations, so effects of around 1% RMSE cannot be detected even if they exist.
-- **The dashboard presents the notebook's original pipeline.** It shows the notebook's results (with percentile capping, aggregates and the single 2020–2024 holdout), adds the naive forecast on the same test rows, and states these limitations on its Method page. The rolling-origin results above are not yet shown in the dashboard.
+- **The dashboard still reflects the original pipeline.** [app.py](app.py) applies the legacy cleaning (percentile capping, edge back-filling) and shows the legacy model metrics. It has not yet been aligned with the corrected pipeline.
 
 ## Open questions and collaboration
 
