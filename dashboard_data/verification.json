@@ -1,0 +1,519 @@
+{
+  "run_at": "2026-12-05T09:17:44+00:00",
+  "passed": 85,
+  "failed": 0,
+  "skipped": 0,
+  "total": 85,
+  "checks": [
+    {
+      "group": "A. Notebook outputs",
+      "check": "raw dataset shape",
+      "status": "PASS",
+      "detail": "notebook (266, 38) \u00b7 site (266, 38)"
+    },
+    {
+      "group": "A. Notebook outputs",
+      "check": "year columns",
+      "status": "PASS",
+      "detail": "notebook (34, 1991, 2024) \u00b7 site (34, 1991, 2024)"
+    },
+    {
+      "group": "A. Notebook outputs",
+      "check": "missing cells and share",
+      "status": "PASS",
+      "detail": "notebook (1063, 11.8) \u00b7 site (1063, 11.8)"
+    },
+    {
+      "group": "A. Notebook outputs",
+      "check": "rows all missing",
+      "status": "PASS",
+      "detail": "notebook 31 \u00b7 site 31"
+    },
+    {
+      "group": "A. Notebook outputs",
+      "check": "rows partially missing",
+      "status": "PASS",
+      "detail": "notebook 5 \u00b7 site 5"
+    },
+    {
+      "group": "A. Notebook outputs",
+      "check": "rows complete",
+      "status": "PASS",
+      "detail": "notebook 230 \u00b7 site 230"
+    },
+    {
+      "group": "A. Notebook outputs",
+      "check": "rows after dropping empty series",
+      "status": "PASS",
+      "detail": "notebook 235 \u00b7 site 235"
+    },
+    {
+      "group": "A. Notebook outputs",
+      "check": "missing after interpolation",
+      "status": "PASS",
+      "detail": "notebook 0 \u00b7 site 0"
+    },
+    {
+      "group": "A. Notebook outputs",
+      "check": "Isolation Forest outlier count",
+      "status": "PASS",
+      "detail": "notebook 12 \u00b7 site 12"
+    },
+    {
+      "group": "A. Notebook outputs",
+      "check": "engineered dataset shape",
+      "status": "PASS",
+      "detail": "notebook [7285, 10] \u00b7 site [7285, 10]"
+    },
+    {
+      "group": "A. Notebook outputs",
+      "check": "engineered year range",
+      "status": "PASS",
+      "detail": "notebook [1994, 2024] \u00b7 site [1994, 2024]"
+    },
+    {
+      "group": "A. Notebook outputs",
+      "check": "total features",
+      "status": "PASS",
+      "detail": "notebook 241 \u00b7 site 241"
+    },
+    {
+      "group": "A. Notebook outputs",
+      "check": "lag features",
+      "status": "PASS",
+      "detail": "notebook 3 \u00b7 site 3"
+    },
+    {
+      "group": "A. Notebook outputs",
+      "check": "rolling features",
+      "status": "PASS",
+      "detail": "notebook 2 \u00b7 site 2"
+    },
+    {
+      "group": "A. Notebook outputs",
+      "check": "YoY features",
+      "status": "PASS",
+      "detail": "notebook 1 \u00b7 site 1"
+    },
+    {
+      "group": "A. Notebook outputs",
+      "check": "country dummies",
+      "status": "PASS",
+      "detail": "notebook 235 \u00b7 site 235"
+    },
+    {
+      "group": "A. Notebook outputs",
+      "check": "train size and years",
+      "status": "PASS",
+      "detail": "notebook (6110, 1994, 2019) \u00b7 site (6110, 1994, 2019)"
+    },
+    {
+      "group": "A. Notebook outputs",
+      "check": "test size and years",
+      "status": "PASS",
+      "detail": "notebook (1175, 2020, 2024) \u00b7 site (1175, 2020, 2024)"
+    },
+    {
+      "group": "A. Notebook outputs",
+      "check": "MASE scale Q",
+      "status": "PASS",
+      "detail": "notebook 0.4812 \u00b7 site 0.4812"
+    },
+    {
+      "group": "A. Notebook outputs",
+      "check": "outlier country names",
+      "status": "PASS",
+      "detail": "12 names in notebook"
+    },
+    {
+      "group": "A. Notebook outputs",
+      "check": "post-capping summary statistics",
+      "status": "PASS",
+      "detail": "8 stats \u00d7 5 years"
+    },
+    {
+      "group": "A. Notebook outputs",
+      "check": "Random Forest test metrics",
+      "status": "PASS",
+      "detail": "notebook RMSE 1.0940 \u00b7 site 1.0940; MASE 1.5019 \u00b7 1.5019"
+    },
+    {
+      "group": "A. Notebook outputs",
+      "check": "XGBoost test metrics",
+      "status": "PASS",
+      "detail": "notebook RMSE 1.0808 \u00b7 site 1.0808; MASE 1.4703 \u00b7 1.4703"
+    },
+    {
+      "group": "A. Notebook outputs",
+      "check": "SVR (RBF) test metrics",
+      "status": "PASS",
+      "detail": "notebook RMSE 2.0641 \u00b7 site 2.0641; MASE 3.0648 \u00b7 3.0648"
+    },
+    {
+      "group": "A. Notebook outputs",
+      "check": "Stacked Ensemble test metrics",
+      "status": "PASS",
+      "detail": "notebook RMSE 1.0585 \u00b7 site 1.0585; MASE 1.4410 \u00b7 1.4410"
+    },
+    {
+      "group": "A. Notebook outputs",
+      "check": "Stacked Ensemble: row of the notebook's comparison table",
+      "status": "PASS",
+      "detail": "notebook RMSE 1.0585 \u00b7 site 1.0585"
+    },
+    {
+      "group": "A. Notebook outputs",
+      "check": "Elastic Net: row of the notebook's comparison table",
+      "status": "PASS",
+      "detail": "notebook RMSE 1.0662 \u00b7 site 1.0662"
+    },
+    {
+      "group": "A. Notebook outputs",
+      "check": "XGBoost: row of the notebook's comparison table",
+      "status": "PASS",
+      "detail": "notebook RMSE 1.0808 \u00b7 site 1.0808"
+    },
+    {
+      "group": "A. Notebook outputs",
+      "check": "Random Forest: row of the notebook's comparison table",
+      "status": "PASS",
+      "detail": "notebook RMSE 1.0940 \u00b7 site 1.0940"
+    },
+    {
+      "group": "A. Notebook outputs",
+      "check": "SVR (RBF): row of the notebook's comparison table",
+      "status": "PASS",
+      "detail": "notebook RMSE 2.0641 \u00b7 site 2.0641"
+    },
+    {
+      "group": "A. Notebook outputs",
+      "check": "best model named by the notebook",
+      "status": "PASS",
+      "detail": "notebook Stacked Ensemble \u00b7 site Stacked Ensemble"
+    },
+    {
+      "group": "A. Notebook outputs",
+      "check": "Random Forest tuned parameters",
+      "status": "PASS",
+      "detail": "{'n_estimators': 500, 'min_samples_split': 10, 'min_samples_leaf': 1, 'max_features': 0.5, 'max_depth': 20}"
+    },
+    {
+      "group": "A. Notebook outputs",
+      "check": "XGBoost tuned parameters",
+      "status": "PASS",
+      "detail": "{'subsample': 0.9, 'reg_lambda': 1.0, 'reg_alpha': 1.0, 'n_estimators': 1000, 'min_child_weight': 3, 'max_depth': 4, 'learning_rate': 0.01, 'colsample_bytree': 0.8}"
+    },
+    {
+      "group": "A. Notebook outputs",
+      "check": "SVR (RBF) tuned parameters",
+      "status": "PASS",
+      "detail": "{'C': 0.1, 'epsilon': 0.01, 'gamma': 'auto'}"
+    },
+    {
+      "group": "A. Notebook outputs",
+      "check": "meta-learner coefficients",
+      "status": "PASS",
+      "detail": "{'ElasticNet': '0.4453', 'RandomForest': '0.5417', 'XGBoost': '-0.0610', 'SVR': '0.1521', 'Intercept': '-0.4731'}"
+    },
+    {
+      "group": "B. Saved artefacts",
+      "check": "Stacked Ensemble matches model_comparison_summary.csv",
+      "status": "PASS",
+      "detail": "max abs diff 1.78e-15"
+    },
+    {
+      "group": "B. Saved artefacts",
+      "check": "Elastic Net matches model_comparison_summary.csv",
+      "status": "PASS",
+      "detail": "max abs diff 1.78e-15"
+    },
+    {
+      "group": "B. Saved artefacts",
+      "check": "XGBoost matches model_comparison_summary.csv",
+      "status": "PASS",
+      "detail": "max abs diff 0.00e+00"
+    },
+    {
+      "group": "B. Saved artefacts",
+      "check": "Random Forest matches model_comparison_summary.csv",
+      "status": "PASS",
+      "detail": "max abs diff 2.22e-16"
+    },
+    {
+      "group": "B. Saved artefacts",
+      "check": "SVR (RBF) matches model_comparison_summary.csv",
+      "status": "PASS",
+      "detail": "max abs diff 0.00e+00"
+    },
+    {
+      "group": "B. Saved artefacts",
+      "check": "same model set as the notebook summary",
+      "status": "PASS",
+      "detail": "['Elastic Net', 'Random Forest', 'SVR (RBF)', 'Stacked Ensemble', 'XGBoost']"
+    },
+    {
+      "group": "B. Saved artefacts",
+      "check": "best model by RMSE agrees",
+      "status": "PASS",
+      "detail": "Stacked Ensemble"
+    },
+    {
+      "group": "B. Saved artefacts",
+      "check": "feature_columns.json size",
+      "status": "PASS",
+      "detail": "241 columns"
+    },
+    {
+      "group": "B. Saved artefacts",
+      "check": "dashboard data built from the current saved models",
+      "status": "PASS",
+      "detail": "all model hashes match"
+    },
+    {
+      "group": "B. Saved artefacts",
+      "check": "dashboard data built from the current dataset",
+      "status": "PASS",
+      "detail": "SHA-256"
+    },
+    {
+      "group": "B. Saved artefacts",
+      "check": "data/ copy of the dataset is identical",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "C. Independent recomputation",
+      "check": "prediction rows = test size",
+      "status": "PASS",
+      "detail": "1175 rows"
+    },
+    {
+      "group": "C. Independent recomputation",
+      "check": "Stacked Ensemble: RMSE/MAE/R\u00b2/MASE from exported predictions",
+      "status": "PASS",
+      "detail": "RMSE 1.058499"
+    },
+    {
+      "group": "C. Independent recomputation",
+      "check": "Elastic Net: RMSE/MAE/R\u00b2/MASE from exported predictions",
+      "status": "PASS",
+      "detail": "RMSE 1.066211"
+    },
+    {
+      "group": "C. Independent recomputation",
+      "check": "XGBoost: RMSE/MAE/R\u00b2/MASE from exported predictions",
+      "status": "PASS",
+      "detail": "RMSE 1.080770"
+    },
+    {
+      "group": "C. Independent recomputation",
+      "check": "Random Forest: RMSE/MAE/R\u00b2/MASE from exported predictions",
+      "status": "PASS",
+      "detail": "RMSE 1.094025"
+    },
+    {
+      "group": "C. Independent recomputation",
+      "check": "SVR (RBF): RMSE/MAE/R\u00b2/MASE from exported predictions",
+      "status": "PASS",
+      "detail": "RMSE 2.064130"
+    },
+    {
+      "group": "C. Independent recomputation",
+      "check": "Naive (last value): RMSE/MAE/R\u00b2/MASE from exported predictions",
+      "status": "PASS",
+      "detail": "RMSE 1.033136"
+    },
+    {
+      "group": "C. Independent recomputation",
+      "check": "naive RMSE recomputed from the panel",
+      "status": "PASS",
+      "detail": "1.0331 vs 1.0331"
+    },
+    {
+      "group": "C. Independent recomputation",
+      "check": "RMSE by year",
+      "status": "PASS",
+      "detail": "30 model-years"
+    },
+    {
+      "group": "C. Independent recomputation",
+      "check": "global mean trend",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "C. Independent recomputation",
+      "check": "country / aggregate counts",
+      "status": "PASS",
+      "detail": "187 countries, 235 series"
+    },
+    {
+      "group": "D. Rendered site",
+      "check": "overview: renders without errors",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "D. Rendered site",
+      "check": "overview: series analysed",
+      "status": "PASS",
+      "detail": "235"
+    },
+    {
+      "group": "D. Rendered site",
+      "check": "overview: test forecasts",
+      "status": "PASS",
+      "detail": "1,175"
+    },
+    {
+      "group": "D. Rendered site",
+      "check": "overview: best model tile",
+      "status": "PASS",
+      "detail": "1.058 pp \u00b7 Stacked Ensemble"
+    },
+    {
+      "group": "D. Rendered site",
+      "check": "overview: naive tile",
+      "status": "PASS",
+      "detail": "1.033 pp"
+    },
+    {
+      "group": "D. Rendered site",
+      "check": "overview: states that naive beats every model",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "D. Rendered site",
+      "check": "overview: global trend chart data",
+      "status": "PASS",
+      "detail": "34 points"
+    },
+    {
+      "group": "D. Rendered site",
+      "check": "explore: renders without errors",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "D. Rendered site",
+      "check": "explore: default countries plotted",
+      "status": "PASS",
+      "detail": "3 charts"
+    },
+    {
+      "group": "D. Rendered site",
+      "check": "models: renders without errors",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "D. Rendered site",
+      "check": "models: leaderboard shows every model and the baseline",
+      "status": "PASS",
+      "detail": "6 rows"
+    },
+    {
+      "group": "D. Rendered site",
+      "check": "models: leaderboard sorted with best model first",
+      "status": "PASS",
+      "detail": "Stacked Ensemble"
+    },
+    {
+      "group": "D. Rendered site",
+      "check": "models: RMSE bar chart values",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "D. Rendered site",
+      "check": "models: meta-learner weights chart",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "D. Rendered site",
+      "check": "method: renders without errors",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "D. Rendered site",
+      "check": "method: shows raw rows",
+      "status": "PASS",
+      "detail": "266 rows"
+    },
+    {
+      "group": "D. Rendered site",
+      "check": "method: shows missing cells",
+      "status": "PASS",
+      "detail": "1,063"
+    },
+    {
+      "group": "D. Rendered site",
+      "check": "method: shows missing share",
+      "status": "PASS",
+      "detail": "11.8%"
+    },
+    {
+      "group": "D. Rendered site",
+      "check": "method: shows series kept",
+      "status": "PASS",
+      "detail": "235 series kept"
+    },
+    {
+      "group": "D. Rendered site",
+      "check": "method: shows features",
+      "status": "PASS",
+      "detail": "241 features"
+    },
+    {
+      "group": "D. Rendered site",
+      "check": "method: shows train/test",
+      "status": "PASS",
+      "detail": "6,110 / 1,175"
+    },
+    {
+      "group": "D. Rendered site",
+      "check": "method: shows Q",
+      "status": "PASS",
+      "detail": "0.4812"
+    },
+    {
+      "group": "D. Rendered site",
+      "check": "method: shows outliers",
+      "status": "PASS",
+      "detail": "12 outlier series"
+    },
+    {
+      "group": "D. Rendered site",
+      "check": "about: renders without errors",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "D. Rendered site",
+      "check": "no contradicted claim /\\boutperform\\w*\\s+(the\\s+)?na[i\u00ef]ve/",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "D. Rendered site",
+      "check": "no contradicted claim /\\ball models\\s+(significantly\\s+)?(outperform|beat)/",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "D. Rendered site",
+      "check": "no contradicted claim /\\bbeats? the naive forecast by\\b/",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "D. Rendered site",
+      "check": "no hard-coded metric values in the app source",
+      "status": "PASS",
+      "detail": ""
+    }
+  ]
+}

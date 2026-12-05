@@ -1,0 +1,822 @@
+{
+  "generated_at": "2026-12-05T09:11:35+00:00",
+  "source": {
+    "notebook": "Unemployment_Rates.ipynb",
+    "dataset": "Unemployment_Rate_Dataset.csv",
+    "dataset_sha256": "3af56f3c658b6f2d946f759442558195fdc54aca05f95099b1cb3fbed7b83f4d",
+    "model_summary_csv": "model_comparison_summary.csv",
+    "model_files_sha256": {
+      "elastic_net_best.joblib": "2eed8b2707dcdaf070343c1cd475bc0bb5c3ef1c5a978e2ebbcaeac4b5bdd549",
+      "random_forest_best.joblib": "2f62a35d0a1637992dad28882fd42280743abad7a74fc2f618c2582e3b27452b",
+      "xgboost_best.joblib": "cf23c3b2dad27c815bc5abd7b47a365d43fa72a05aa977e7bfba9ec7b5850434",
+      "svr_best.joblib": "5e32e4d86ff62f2c2807abe7dcfdd7bff1106d36b8bf83563894c63330a073bd",
+      "meta_learner_ridge.joblib": "808c4f831a1265bd7ccf2db8615dd5cf9acbd8da7ddcb80e2cd64cf4a539b3c7"
+    },
+    "indicator": "SL.UEM.TOTL.ZS"
+  },
+  "data": {
+    "raw_rows": 266,
+    "raw_cols": 38,
+    "year_first": 1991,
+    "year_last": 2024,
+    "n_years": 34,
+    "missing_cells": 1063,
+    "total_cells": 9044,
+    "missing_pct": 11.753648827952233,
+    "rows_all_missing": 31,
+    "rows_partial_missing": 5,
+    "rows_complete": 230,
+    "all_missing_names": [
+      "American Samoa",
+      "Andorra",
+      "Antigua and Barbuda",
+      "Aruba",
+      "Bermuda",
+      "British Virgin Islands",
+      "Cayman Islands",
+      "Curacao",
+      "Dominica",
+      "Faroe Islands",
+      "Gibraltar",
+      "Greenland",
+      "Grenada",
+      "Isle of Man",
+      "Kiribati",
+      "Kosovo",
+      "Liechtenstein",
+      "Marshall Islands",
+      "Micronesia, Fed. Sts.",
+      "Monaco",
+      "Nauru",
+      "Northern Mariana Islands",
+      "Not classified",
+      "Palau",
+      "San Marino",
+      "Seychelles",
+      "Sint Maarten (Dutch part)",
+      "St. Kitts and Nevis",
+      "St. Martin (French part)",
+      "Turks and Caicos Islands",
+      "Tuvalu"
+    ],
+    "rows_after_drop": 235,
+    "remaining_missing_after_interp": 0,
+    "n_countries": 187,
+    "n_aggregates": 48,
+    "unmapped_region": [],
+    "outliers_detected": 12,
+    "outlier_names": [
+      "Bosnia and Herzegovina",
+      "Botswana",
+      "Djibouti",
+      "Algeria",
+      "Spain",
+      "Greece",
+      "North Macedonia",
+      "Montenegro",
+      "Namibia",
+      "West Bank and Gaza",
+      "Eswatini",
+      "South Africa"
+    ],
+    "cells_capped": 814,
+    "cells_capped_pct": 10.18773466833542,
+    "cap_bounds_latest": [
+      1.5811000000000002,
+      17.358999999999984
+    ],
+    "post_cap_describe": {
+      "1991": {
+        "count": 235.0,
+        "mean": 7.16,
+        "std": 5.09,
+        "min": 1.09,
+        "25%": 3.09,
+        "50%": 6.08,
+        "75%": 9.57,
+        "max": 18.97
+      },
+      "2000": {
+        "count": 235.0,
+        "mean": 8.11,
+        "std": 4.86,
+        "min": 1.91,
+        "25%": 4.3,
+        "50%": 6.78,
+        "75%": 11.12,
+        "max": 19.08
+      },
+      "2010": {
+        "count": 235.0,
+        "mean": 7.89,
+        "std": 4.93,
+        "min": 1.48,
+        "25%": 4.23,
+        "50%": 6.96,
+        "75%": 9.94,
+        "max": 19.56
+      },
+      "2020": {
+        "count": 235.0,
+        "mean": 7.94,
+        "std": 4.72,
+        "min": 2.19,
+        "25%": 4.46,
+        "50%": 6.69,
+        "75%": 9.89,
+        "max": 19.27
+      },
+      "2024": {
+        "count": 235.0,
+        "mean": 6.42,
+        "std": 4.09,
+        "min": 1.58,
+        "25%": 3.52,
+        "50%": 5.14,
+        "75%": 7.86,
+        "max": 17.36
+      }
+    }
+  },
+  "global_trend": [
+    {
+      "Year": 1991,
+      "Mean": 7.157257039051064,
+      "Median": 6.079498321,
+      "Std": 5.086334949889638
+    },
+    {
+      "Year": 1992,
+      "Mean": 7.472723749612766,
+      "Median": 6.316,
+      "Std": 5.25250690703472
+    },
+    {
+      "Year": 1993,
+      "Mean": 7.886128925468085,
+      "Median": 6.346,
+      "Std": 5.306188229518209
+    },
+    {
+      "Year": 1994,
+      "Mean": 8.04412144394468,
+      "Median": 6.889,
+      "Std": 5.212923286835897
+    },
+    {
+      "Year": 1995,
+      "Mean": 8.049358876229787,
+      "Median": 7.157,
+      "Std": 5.108610832994796
+    },
+    {
+      "Year": 1996,
+      "Mean": 8.164448316914893,
+      "Median": 7.222,
+      "Std": 5.105281129032483
+    },
+    {
+      "Year": 1997,
+      "Mean": 8.067197154059574,
+      "Median": 7.079,
+      "Std": 5.002309669637776
+    },
+    {
+      "Year": 1998,
+      "Mean": 8.102060196012767,
+      "Median": 7.187,
+      "Std": 4.916804919875668
+    },
+    {
+      "Year": 1999,
+      "Mean": 8.246348464455318,
+      "Median": 7.112626903,
+      "Std": 4.902272727687138
+    },
+    {
+      "Year": 2000,
+      "Mean": 8.107054384455319,
+      "Median": 6.776075592,
+      "Std": 4.858131235882954
+    },
+    {
+      "Year": 2001,
+      "Mean": 8.119417822948936,
+      "Median": 6.709381975,
+      "Std": 4.9901982623675005
+    },
+    {
+      "Year": 2002,
+      "Mean": 8.266247440463829,
+      "Median": 6.902,
+      "Std": 5.07920067944349
+    },
+    {
+      "Year": 2003,
+      "Mean": 8.227430176404255,
+      "Median": 6.938,
+      "Std": 4.867405214225434
+    },
+    {
+      "Year": 2004,
+      "Mean": 8.00036973559149,
+      "Median": 6.756,
+      "Std": 4.688525315395676
+    },
+    {
+      "Year": 2005,
+      "Mean": 7.784893752310638,
+      "Median": 6.829808131,
+      "Std": 4.610900562833132
+    },
+    {
+      "Year": 2006,
+      "Mean": 7.3871554931276595,
+      "Median": 6.300388043,
+      "Std": 4.451115482570177
+    },
+    {
+      "Year": 2007,
+      "Mean": 7.031177090638298,
+      "Median": 5.906822468,
+      "Std": 4.335096572475408
+    },
+    {
+      "Year": 2008,
+      "Mean": 6.959635721778723,
+      "Median": 5.887296622,
+      "Std": 4.2761048058819355
+    },
+    {
+      "Year": 2009,
+      "Mean": 7.785432681046809,
+      "Median": 6.712056464,
+      "Std": 4.666814104759435
+    },
+    {
+      "Year": 2010,
+      "Mean": 7.887297000434042,
+      "Median": 6.959,
+      "Std": 4.927516850424259
+    },
+    {
+      "Year": 2011,
+      "Mean": 7.839232957893617,
+      "Median": 6.641632694,
+      "Std": 4.968812939544063
+    },
+    {
+      "Year": 2012,
+      "Mean": 7.862055137689361,
+      "Median": 6.562,
+      "Std": 4.9943943686829755
+    },
+    {
+      "Year": 2013,
+      "Mean": 7.857709218446808,
+      "Median": 6.383973006,
+      "Std": 5.057875059540265
+    },
+    {
+      "Year": 2014,
+      "Mean": 7.679717722246808,
+      "Median": 6.199613326,
+      "Std": 4.9287420584541985
+    },
+    {
+      "Year": 2015,
+      "Mean": 7.660977522557447,
+      "Median": 6.313,
+      "Std": 4.8988641036716185
+    },
+    {
+      "Year": 2016,
+      "Mean": 7.530404898719149,
+      "Median": 6.029098552,
+      "Std": 4.823906100307079
+    },
+    {
+      "Year": 2017,
+      "Mean": 7.313931255561702,
+      "Median": 5.833,
+      "Std": 4.705793294910834
+    },
+    {
+      "Year": 2018,
+      "Mean": 7.082901332953192,
+      "Median": 5.511,
+      "Std": 4.676957278614882
+    },
+    {
+      "Year": 2019,
+      "Mean": 6.884678744306383,
+      "Median": 5.552,
+      "Std": 4.405054319762164
+    },
+    {
+      "Year": 2020,
+      "Mean": 7.941354324855319,
+      "Median": 6.690896715,
+      "Std": 4.722716818134318
+    },
+    {
+      "Year": 2021,
+      "Mean": 7.6267419121914894,
+      "Median": 6.193192458,
+      "Std": 4.659574808466866
+    },
+    {
+      "Year": 2022,
+      "Mean": 6.707870756982978,
+      "Median": 5.484459016,
+      "Std": 4.247412796289412
+    },
+    {
+      "Year": 2023,
+      "Mean": 6.449803946442553,
+      "Median": 5.20087834,
+      "Std": 4.109741279278058
+    },
+    {
+      "Year": 2024,
+      "Mean": 6.416455056387233,
+      "Median": 5.144,
+      "Std": 4.094695299326509
+    }
+  ],
+  "features": {
+    "engineered_shape": [
+      7285,
+      10
+    ],
+    "engineered_years": [
+      1994,
+      2024
+    ],
+    "n_features": 241,
+    "n_lag": 3,
+    "n_rolling": 2,
+    "n_yoy": 1,
+    "n_country_dummies": 235
+  },
+  "split": {
+    "split_year": 2020,
+    "train_n": 6110,
+    "test_n": 1175,
+    "train_years": [
+      1994,
+      2019
+    ],
+    "test_years": [
+      2020,
+      2024
+    ],
+    "Q": 0.48120175610093613,
+    "naive_mae_test": 0.662136874358298,
+    "naive_rmse_test": 1.0331364046399059
+  },
+  "leaderboard": [
+    {
+      "Model": "Stacked Ensemble",
+      "RMSE": 1.0584994176644733,
+      "MAE": 0.6933952170894543,
+      "R2": 0.9424296797127636,
+      "MAPE (%)": 11.070630194194447,
+      "MASE": 1.4409656828933284,
+      "Is baseline": false,
+      "Skill vs naive (%)": -2.4549529869105413,
+      "MASE (test naive)": 1.047208279649808
+    },
+    {
+      "Model": "Elastic Net",
+      "RMSE": 1.066210827303798,
+      "MAE": 0.6860214470985422,
+      "R2": 0.9415877983706458,
+      "MAPE (%)": 11.056862985132563,
+      "MASE": 1.4256420272802233,
+      "Is baseline": false,
+      "Skill vs naive (%)": -3.201360683386234,
+      "MASE (test naive)": 1.0360719568191872
+    },
+    {
+      "Model": "XGBoost",
+      "RMSE": 1.080770402464939,
+      "MAE": 0.7074977782416942,
+      "R2": 0.9399816178703656,
+      "MAPE (%)": 11.249866253325177,
+      "MASE": 1.4702726440035905,
+      "Is baseline": false,
+      "Skill vs naive (%)": -4.61062039931075,
+      "MASE (test naive)": 1.068506838449916
+    },
+    {
+      "Model": "Random Forest",
+      "RMSE": 1.094025342854494,
+      "MAE": 0.722708845601522,
+      "R2": 0.9385004180441844,
+      "MAPE (%)": 11.534893083022885,
+      "MASE": 1.5018832255672978,
+      "Is baseline": false,
+      "Skill vs naive (%)": -5.8936010715652465,
+      "MASE (test naive)": 1.0914795317840085
+    },
+    {
+      "Model": "SVR (RBF)",
+      "RMSE": 2.064130011488874,
+      "MAE": 1.474774976560504,
+      "R2": 0.7810769472815208,
+      "MAPE (%)": 25.263134322670368,
+      "MASE": 3.0647747184263343,
+      "Is baseline": false,
+      "Skill vs naive (%)": -99.79259294500568,
+      "MASE (test naive)": 2.2272962489662946
+    },
+    {
+      "Model": "Naive (last value)",
+      "RMSE": 1.0331364046399059,
+      "MAE": 0.662136874358298,
+      "R2": 0.9451555445325072,
+      "MAPE (%)": 10.466026591087587,
+      "MASE": 1.3760067704728185,
+      "Is baseline": true,
+      "Skill vs naive (%)": 0.0,
+      "MASE (test naive)": 1.0
+    }
+  ],
+  "by_year": [
+    {
+      "Year": 2020,
+      "Model": "Stacked Ensemble",
+      "RMSE": 1.5819134426566615,
+      "MAE": 1.1645015547312667,
+      "n": 235
+    },
+    {
+      "Year": 2020,
+      "Model": "Elastic Net",
+      "RMSE": 1.638140223502542,
+      "MAE": 1.1953268102212697,
+      "n": 235
+    },
+    {
+      "Year": 2020,
+      "Model": "XGBoost",
+      "RMSE": 1.6522979118123577,
+      "MAE": 1.2121510157680555,
+      "n": 235
+    },
+    {
+      "Year": 2020,
+      "Model": "Random Forest",
+      "RMSE": 1.6468104378925683,
+      "MAE": 1.2165783247297208,
+      "n": 235
+    },
+    {
+      "Year": 2020,
+      "Model": "SVR (RBF)",
+      "RMSE": 2.610175767767816,
+      "MAE": 1.7929543640395043,
+      "n": 235
+    },
+    {
+      "Year": 2020,
+      "Model": "Naive (last value)",
+      "RMSE": 1.576619106771309,
+      "MAE": 1.1558804483957454,
+      "n": 235
+    },
+    {
+      "Year": 2021,
+      "Model": "Stacked Ensemble",
+      "RMSE": 1.133862944590162,
+      "MAE": 0.7570502807819482,
+      "n": 235
+    },
+    {
+      "Year": 2021,
+      "Model": "Elastic Net",
+      "RMSE": 1.1609769708231494,
+      "MAE": 0.755467816950471,
+      "n": 235
+    },
+    {
+      "Year": 2021,
+      "Model": "XGBoost",
+      "RMSE": 1.2024943487785935,
+      "MAE": 0.8269655316735511,
+      "n": 235
+    },
+    {
+      "Year": 2021,
+      "Model": "Random Forest",
+      "RMSE": 1.188857121271274,
+      "MAE": 0.7980308280034444,
+      "n": 235
+    },
+    {
+      "Year": 2021,
+      "Model": "SVR (RBF)",
+      "RMSE": 2.199445153105424,
+      "MAE": 1.4629082599082868,
+      "n": 235
+    },
+    {
+      "Year": 2021,
+      "Model": "Naive (last value)",
+      "RMSE": 0.886163627580484,
+      "MAE": 0.5846400631829788,
+      "n": 235
+    },
+    {
+      "Year": 2022,
+      "Model": "Stacked Ensemble",
+      "RMSE": 1.138939455217534,
+      "MAE": 0.9381655574083553,
+      "n": 235
+    },
+    {
+      "Year": 2022,
+      "Model": "Elastic Net",
+      "RMSE": 1.0824222180166954,
+      "MAE": 0.8864394040677749,
+      "n": 235
+    },
+    {
+      "Year": 2022,
+      "Model": "XGBoost",
+      "RMSE": 1.0384657609475278,
+      "MAE": 0.8397947814147444,
+      "n": 235
+    },
+    {
+      "Year": 2022,
+      "Model": "Random Forest",
+      "RMSE": 1.1075379203121052,
+      "MAE": 0.905667051923794,
+      "n": 235
+    },
+    {
+      "Year": 2022,
+      "Model": "SVR (RBF)",
+      "RMSE": 1.8100309655805618,
+      "MAE": 1.3875742448188995,
+      "n": 235
+    },
+    {
+      "Year": 2022,
+      "Model": "Naive (last value)",
+      "RMSE": 1.221080230063583,
+      "MAE": 0.995690449234043,
+      "n": 235
+    },
+    {
+      "Year": 2023,
+      "Model": "Stacked Ensemble",
+      "RMSE": 0.610179472383929,
+      "MAE": 0.36349550430400934,
+      "n": 235
+    },
+    {
+      "Year": 2023,
+      "Model": "Elastic Net",
+      "RMSE": 0.5776570862948537,
+      "MAE": 0.33966790467495034,
+      "n": 235
+    },
+    {
+      "Year": 2023,
+      "Model": "XGBoost",
+      "RMSE": 0.6598533635574049,
+      "MAE": 0.4075760939247913,
+      "n": 235
+    },
+    {
+      "Year": 2023,
+      "Model": "Random Forest",
+      "RMSE": 0.6864290079544657,
+      "MAE": 0.41947263423151326,
+      "n": 235
+    },
+    {
+      "Year": 2023,
+      "Model": "SVR (RBF)",
+      "RMSE": 1.8007974638026436,
+      "MAE": 1.3879906677470997,
+      "n": 235
+    },
+    {
+      "Year": 2023,
+      "Model": "Naive (last value)",
+      "RMSE": 0.659797739176584,
+      "MAE": 0.36310043215744675,
+      "n": 235
+    },
+    {
+      "Year": 2024,
+      "Model": "Stacked Ensemble",
+      "RMSE": 0.38014168100548934,
+      "MAE": 0.24376318822169185,
+      "n": 235
+    },
+    {
+      "Year": 2024,
+      "Model": "Elastic Net",
+      "RMSE": 0.38383740731949134,
+      "MAE": 0.2532052995782449,
+      "n": 235
+    },
+    {
+      "Year": 2024,
+      "Model": "XGBoost",
+      "RMSE": 0.38784619108462376,
+      "MAE": 0.25100146842732907,
+      "n": 235
+    },
+    {
+      "Year": 2024,
+      "Model": "Random Forest",
+      "RMSE": 0.40157982145461013,
+      "MAE": 0.27379538911913764,
+      "n": 235
+    },
+    {
+      "Year": 2024,
+      "Model": "SVR (RBF)",
+      "RMSE": 1.7701704436255599,
+      "MAE": 1.3424473462887307,
+      "n": 235
+    },
+    {
+      "Year": 2024,
+      "Model": "Naive (last value)",
+      "RMSE": 0.3734573408084633,
+      "MAE": 0.21137297882127645,
+      "n": 235
+    }
+  ],
+  "hyperparameters": {
+    "Elastic Net": {
+      "alpha": 0.01,
+      "l1_ratio": 1.0
+    },
+    "Random Forest": {
+      "n_estimators": 500,
+      "max_depth": 20,
+      "min_samples_split": 10,
+      "min_samples_leaf": 1,
+      "max_features": 0.5
+    },
+    "XGBoost": {
+      "n_estimators": 1000,
+      "learning_rate": 0.01,
+      "max_depth": 4,
+      "min_child_weight": 3,
+      "subsample": 0.9,
+      "colsample_bytree": 0.8,
+      "reg_alpha": 1.0,
+      "reg_lambda": 1.0
+    },
+    "SVR (RBF)": {
+      "C": 0.1,
+      "epsilon": 0.01,
+      "gamma": "auto"
+    },
+    "Stacked Ensemble": {
+      "meta_learner": "Ridge",
+      "alpha": 10.0
+    }
+  },
+  "meta_weights": {
+    "ElasticNet": 0.44526658397038366,
+    "RandomForest": 0.541680782900609,
+    "XGBoost": -0.06102950695314291,
+    "SVR": 0.15213341518852597,
+    "Intercept": -0.4731378036167353
+  },
+  "rf_importance_top": [
+    {
+      "Feature": "Lag_1",
+      "Importance": 0.5498494969761435
+    },
+    {
+      "Feature": "Rolling_Mean",
+      "Importance": 0.22884648387687667
+    },
+    {
+      "Feature": "Lag_2",
+      "Importance": 0.13406253331544768
+    },
+    {
+      "Feature": "Lag_3",
+      "Importance": 0.0555899367227613
+    },
+    {
+      "Feature": "YoY_Change",
+      "Importance": 0.011732602584129002
+    },
+    {
+      "Feature": "Rolling_Std",
+      "Importance": 0.011079054375781654
+    },
+    {
+      "Feature": "Country_LVA",
+      "Importance": 0.0004896048057041843
+    },
+    {
+      "Feature": "Country_LTU",
+      "Importance": 0.00031334022942949944
+    },
+    {
+      "Feature": "Country_GUM",
+      "Importance": 0.0002993611179209806
+    },
+    {
+      "Feature": "Country_EST",
+      "Importance": 0.00027805828917766665
+    },
+    {
+      "Feature": "Country_BHS",
+      "Importance": 0.00027496772291627744
+    },
+    {
+      "Feature": "Country_KAZ",
+      "Importance": 0.00020582453224077162
+    },
+    {
+      "Feature": "Country_ESP",
+      "Importance": 0.00018884854196676656
+    },
+    {
+      "Feature": "Country_SYR",
+      "Importance": 0.00018874012976838596
+    },
+    {
+      "Feature": "Country_GEO",
+      "Importance": 0.00018359936640763454
+    }
+  ],
+  "rf_importance_non_country_share": 0.9911601078511398,
+  "shap_top": [
+    {
+      "Feature": "Lag_1",
+      "Mean |SHAP|": 2.9479503631591797
+    },
+    {
+      "Feature": "Rolling_Mean",
+      "Mean |SHAP|": 0.5698499083518982
+    },
+    {
+      "Feature": "YoY_Change",
+      "Mean |SHAP|": 0.3096941411495209
+    },
+    {
+      "Feature": "Lag_2",
+      "Mean |SHAP|": 0.1220938116312027
+    },
+    {
+      "Feature": "Lag_3",
+      "Mean |SHAP|": 0.0683777779340744
+    },
+    {
+      "Feature": "Rolling_Std",
+      "Mean |SHAP|": 0.030630959197878838
+    },
+    {
+      "Feature": "Country_GEO",
+      "Mean |SHAP|": 0.006508577615022659
+    },
+    {
+      "Feature": "Country_ARM",
+      "Mean |SHAP|": 0.003626848105341196
+    },
+    {
+      "Feature": "Country_LCA",
+      "Mean |SHAP|": 0.002956197364255786
+    },
+    {
+      "Feature": "Country_PSE",
+      "Mean |SHAP|": 0.0022207011934369802
+    },
+    {
+      "Feature": "Country_LTU",
+      "Mean |SHAP|": 0.001914874417707324
+    },
+    {
+      "Feature": "Country_ESP",
+      "Mean |SHAP|": 0.001779033220373094
+    },
+    {
+      "Feature": "Country_EST",
+      "Mean |SHAP|": 0.0017294286517426372
+    },
+    {
+      "Feature": "Country_TUN",
+      "Mean |SHAP|": 0.0013652982888743281
+    },
+    {
+      "Feature": "Country_BHS",
+      "Mean |SHAP|": 0.0013508298434317112
+    }
+  ]
+}

@@ -4,7 +4,7 @@ emoji: 📊
 colorFrom: blue
 colorTo: green
 sdk: streamlit
-sdk_version: "1.39.0"
+sdk_version: "1.52.2"
 python_version: "3.10"
 app_file: app.py
 pinned: false
@@ -150,9 +150,24 @@ results/
   h1/, h2/            Predictions and metrics for each horizon
   figures/            Figures generated from the results
 Unemployment_Rates.ipynb   Thesis notebook: CRISP-DM data understanding, EDA, original models
-app.py                     Streamlit dashboard (deployed on Hugging Face Spaces)
+app.py, dashboard/         Streamlit dashboard (deployed on Hugging Face Spaces)
+dashboard_data/            Notebook results the dashboard displays (built, then verified)
+scripts/build_dashboard_data.py   Rebuilds dashboard_data/ from the notebook's pipeline and saved models
+scripts/verify_dashboard.py       Checks the dashboard against the notebook
 Unemployment_Rate_Dataset.csv   World Bank WDI extract, SL.UEM.TOTL.ZS
 ```
+
+## Dashboard
+
+The [live dashboard](https://huggingface.co/spaces/joshif/Unemployment) shows no hand-typed numbers. After re-running the notebook:
+
+```bash
+python scripts/build_dashboard_data.py   # repeats the notebook's preparation, loads its saved models, writes dashboard_data/
+python scripts/verify_dashboard.py       # compares the site with the notebook's outputs, artefacts and rendered pages
+streamlit run app.py
+```
+
+`verify_dashboard.py` exits non-zero if any number on the site disagrees with the notebook. The result is shown on the site's About page.
 
 ## Limitations
 
@@ -162,7 +177,7 @@ These are stated plainly because they define where the next contribution lies.
 - **The features are univariate.** Only each country's own unemployment history is used. Macro covariates (GDP growth, inflation, labour-force participation) and real-time vintages are not yet included.
 - **Interior interpolation is applied to the full panel before splitting.** A gap just before an origin can therefore be filled using an observation from after it. This affects few rows, but it is a small look-ahead that a strictly real-time design would remove.
 - **Statistical power is limited by the number of years.** The DM test uses 15 yearly observations, so effects of around 1% RMSE cannot be detected even if they exist.
-- **The dashboard still reflects the original pipeline.** [app.py](app.py) applies the legacy cleaning (percentile capping, edge back-filling) and shows the legacy model metrics. It has not yet been aligned with the corrected pipeline.
+- **The dashboard presents the notebook's original pipeline.** It shows the notebook's results (with percentile capping, aggregates and the single 2020–2024 holdout), adds the naive forecast on the same test rows, and states these limitations on its Method page. The rolling-origin results above are not yet shown in the dashboard.
 
 ## Open questions and collaboration
 
