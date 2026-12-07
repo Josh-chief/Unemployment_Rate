@@ -11,7 +11,6 @@ best, nv = models_only(res).iloc[0], naive_row(res)
 
 st.markdown(
     f"""<div class="hero">
-<div class="eyebrow">Master's thesis · Strathmore University</div>
 <h1>An Empirical Comparison of Machine Learning Models for Early Prediction of
 Unemployment Rates Across Countries</h1>
 <p class="lede">Five machine-learning models were trained on {d['year_last'] - d['year_first'] + 1}
