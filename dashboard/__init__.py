@@ -1,1 +1,1 @@
-"""Streamlit pages for the Hugging Face Space (entry point: app.py)."""
+"""Pages for the Streamlit dashboard (entry point: app.py)."""

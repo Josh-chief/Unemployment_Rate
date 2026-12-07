@@ -1,5 +1,5 @@
 # Dependencies for the analysis pipeline (src/, scripts/, notebook).
-# requirements.txt stays minimal for the Hugging Face Streamlit app.
+# requirements.txt stays minimal for the Streamlit dashboard.
 pandas>=2.2
 numpy>=1.26
 scipy>=1.11

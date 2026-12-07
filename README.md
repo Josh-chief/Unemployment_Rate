@@ -1,20 +1,9 @@
----
-title: Unemployment
-colorFrom: blue
-colorTo: green
-sdk: streamlit
-sdk_version: "1.39.0"
-python_version: "3.10"
-app_file: app.py
-pinned: false
----
-
 # Can machine learning beat "same as last year"? Forecasting unemployment across 187 countries
 
 **An empirical comparison of machine learning and statistical baselines for early prediction of national unemployment rates, evaluated by rolling-origin backtesting from 2010 to 2024.**
 
 Joshua Ngumi · Project
-Live dashboard: [huggingface.co/spaces/joshif/Unemployment](https://huggingface.co/spaces/joshif/Unemployment)
+Dashboard: run locally with `streamlit run app.py` or deploy to [Streamlit Community Cloud](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app).
 
 ---
 
@@ -149,7 +138,7 @@ results/
   h1/, h2/            Predictions and metrics for each horizon
   figures/            Figures generated from the results
 Unemployment_Rates.ipynb   Thesis notebook: CRISP-DM data understanding, EDA, original models
-app.py                     Streamlit dashboard (deployed on Hugging Face Spaces)
+app.py                     Streamlit dashboard entry point
 Unemployment_Rate_Dataset.csv   World Bank WDI extract, SL.UEM.TOTL.ZS
 ```
 

@@ -1,4 +1,4 @@
-"""Unemployment forecasting dashboard (Hugging Face Space entry point).
+"""Unemployment forecasting dashboard (Streamlit entry point).
 
 Every figure on the site is read from ``dashboard_data/``, which
 ``scripts/build_dashboard_data.py`` rebuilds from ``Unemployment_Rates.ipynb``
