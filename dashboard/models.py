@@ -3,9 +3,9 @@ import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
 
-from dashboard.common import (BASELINE, GRID, INK, INK_2, MODEL_COLORS, MODEL_ORDER, NAIVE,
-                              SERIES, callout, footer, leaderboard, load_panel, load_predictions,
-                              models_only, naive_row, require_data, section, show, style_fig)
+from dashboard.common import (MODEL_ORDER, NAIVE, SERIES, callout, footer, leaderboard,
+                              load_panel, load_predictions, model_colors, models_only, naive_row,
+                              require_data, section, show, style_fig, theme_color)
 
 res = require_data()
 split = res["split"]
@@ -13,6 +13,7 @@ lb = leaderboard(res)
 m = models_only(res)
 nv = naive_row(res)
 preds = load_predictions()
+colors = model_colors()
 
 section("Evaluation", "How the models performed",
         f"Trained on {split['train_years'][0]}–{split['train_years'][1]} "
@@ -61,16 +62,17 @@ with left:
     bars = pd.concat([m, lb[lb["Is baseline"]]]).sort_values("RMSE", ascending=False)
     fig = go.Figure(go.Bar(
         x=bars["RMSE"], y=bars["Model"], orientation="h",
-        marker=dict(color=[MODEL_COLORS[x] for x in bars["Model"]], cornerradius=4),
+        marker=dict(color=[colors[x] for x in bars["Model"]], cornerradius=4),
         text=[f"{v:.3f}" for v in bars["RMSE"]], textposition="outside", cliponaxis=False,
-        textfont=dict(color=INK_2, size=12),
+        textfont=dict(color=theme_color("ink_2"), size=12),
         hovertemplate="<b>%{y}</b><br>RMSE %{x:.4f}<extra></extra>"))
-    fig.add_vline(x=nv["RMSE"], line=dict(color=BASELINE, width=1))
+    fig.add_vline(x=nv["RMSE"], line=dict(color=theme_color("baseline"), width=1))
     fig.add_annotation(x=nv["RMSE"], y=1, yref="paper", text="naive", showarrow=False,
-                       xanchor="left", xshift=4, yanchor="bottom", font=dict(size=11, color=INK_2))
+                       xanchor="left", xshift=4, yanchor="bottom",
+                       font=dict(size=11, color=theme_color("ink_2")))
     style_fig(fig, height=360, x_title="RMSE (pp, lower is better)", legend=False)
     fig.update_layout(bargap=0.35, margin=dict(r=56, t=24))
-    fig.update_xaxes(showgrid=True, gridcolor=GRID)
+    fig.update_xaxes(showgrid=True, gridcolor=theme_color("grid"))
     show(fig, key="bars")
 
 with right:
@@ -84,7 +86,7 @@ with right:
         s = by[by["Model"] == name]
         fig.add_trace(go.Scatter(
             x=s["Year"], y=s["RMSE"], name=name, mode="lines+markers",
-            line=dict(color=MODEL_COLORS[name], width=3 if name == NAIVE else 2),
+            line=dict(color=colors[name], width=3 if name == NAIVE else 2),
             marker=dict(size=8, line=dict(color="white", width=2)),
             hovertemplate=f"{name}: %{{y:.3f}}<extra></extra>"))
     style_fig(fig, height=360, y_title="RMSE (pp)")
@@ -110,16 +112,16 @@ with sc:
     lo, hi = float(min(y.min(), p.min())), float(max(y.max(), p.max()))
     fig = go.Figure()
     fig.add_trace(go.Scatter(x=[lo, hi], y=[lo, hi], mode="lines", name="Perfect forecast",
-                             line=dict(color="#c2c2c2", width=1), hoverinfo="skip"))
+                             line=dict(color=theme_color("axis"), width=1), hoverinfo="skip"))
     fig.add_trace(go.Scatter(
         x=y, y=p, mode="markers", name=choice,
-        marker=dict(color=MODEL_COLORS[choice], size=8, opacity=0.55,
+        marker=dict(color=colors[choice], size=8, opacity=0.55,
                     line=dict(color="white", width=1)),
         customdata=preds[["Country", "Year"]].to_numpy(),
         hovertemplate=("<b>%{customdata[0]}</b> %{customdata[1]}<br>actual %{x:.2f}% · "
                        "predicted %{y:.2f}%<extra></extra>")))
     style_fig(fig, height=430, x_title="Actual rate (%)", y_title="Predicted rate (%)")
-    fig.update_xaxes(showgrid=True, gridcolor=GRID)
+    fig.update_xaxes(showgrid=True, gridcolor=theme_color("grid"))
     show(fig, key="avp_fig")
 with stats:
     row = lb[lb["Model"] == choice].iloc[0]
@@ -146,22 +148,22 @@ hist = panel[(panel["Country"] == country) & (panel["Year"] >= 2010)].sort_value
 cp = preds[preds["Country"] == country].sort_values("Year")
 fig = go.Figure()
 fig.add_trace(go.Scatter(x=hist["Year"], y=hist["Rate (capped)"], name="Actual (model input)",
-                         mode="lines+markers", line=dict(color=INK, width=2.5),
+                         mode="lines+markers", line=dict(color=theme_color("ink"), width=2.5),
                          marker=dict(size=7), hovertemplate="Actual %{y:.2f}%<extra></extra>"))
 if (hist["Rate"] - hist["Rate (capped)"]).abs().max() > 1e-6:
     fig.add_trace(go.Scatter(x=hist["Year"], y=hist["Rate"], name="Reported (before capping)",
-                             mode="lines", line=dict(color="#9c9c9c", width=1.5),
+                             mode="lines", line=dict(color=theme_color("ink_2"), width=1.5),
                              hovertemplate="Reported %{y:.2f}%<extra></extra>"))
 for name in picked:
     fig.add_trace(go.Scatter(x=cp["Year"], y=cp[name], name=name, mode="lines+markers",
-                             line=dict(color=MODEL_COLORS[name], width=2),
+                             line=dict(color=colors[name], width=2),
                              marker=dict(size=8, line=dict(color="white", width=2)),
                              hovertemplate=f"{name} %{{y:.2f}}%<extra></extra>"))
 fig.add_vrect(x0=split["test_years"][0] - 0.5, x1=split["test_years"][1] + 0.5,
-              fillcolor="#f6f8fb", line_width=0, layer="below")
+              fillcolor=theme_color("wash"), line_width=0, layer="below")
 fig.add_annotation(x=split["test_years"][0] - 0.5, y=1, yref="paper", text="test period",
                    showarrow=False, xanchor="left", xshift=4, yanchor="top",
-                   font=dict(size=11, color=INK_2))
+                   font=dict(size=11, color=theme_color("ink_2")))
 style_fig(fig, height=400, y_title="Unemployment rate (%)")
 fig.update_layout(hovermode="x unified")
 show(fig, key="drill")
@@ -188,13 +190,13 @@ with l2:
     wdf = wdf.sort_values("Weight")
     fig = go.Figure(go.Bar(
         x=wdf["Weight"], y=wdf["Model"], orientation="h",
-        marker=dict(color=[MODEL_COLORS[x] for x in wdf["Model"]], cornerradius=4),
+        marker=dict(color=[colors[x] for x in wdf["Model"]], cornerradius=4),
         text=[f"{v:+.3f}" for v in wdf["Weight"]], textposition="outside", cliponaxis=False,
-        textfont=dict(color=INK_2), hovertemplate="%{y}: %{x:.4f}<extra></extra>"))
+        textfont=dict(color=theme_color("ink_2")), hovertemplate="%{y}: %{x:.4f}<extra></extra>"))
     style_fig(fig, height=300, x_title="Coefficient", legend=False)
     span = wdf["Weight"].max() - min(wdf["Weight"].min(), 0)
     fig.update_xaxes(range=[min(wdf["Weight"].min(), 0) - 0.22 * span, wdf["Weight"].max() + 0.2 * span])
-    fig.add_vline(x=0, line=dict(color="#c2c2c2", width=1))
+    fig.add_vline(x=0, line=dict(color=theme_color("axis"), width=1))
     fig.update_layout(margin=dict(l=8, r=56, t=12), bargap=0.35)
     show(fig, key="meta")
     st.caption(f"Intercept {res['meta_weights']['Intercept']:+.3f}, Ridge α = "
@@ -215,7 +217,7 @@ with r2:
         x=imp[val], y=imp["Feature"], orientation="h",
         marker=dict(color=SERIES[0], cornerradius=4),
         text=[f"{v:.3f}" for v in imp[val]], textposition="outside", cliponaxis=False,
-        textfont=dict(color=INK_2), hovertemplate="%{y}: %{x:.4f}<extra></extra>"))
+        textfont=dict(color=theme_color("ink_2")), hovertemplate="%{y}: %{x:.4f}<extra></extra>"))
     style_fig(fig, height=300, x_title=val, legend=False)
     fig.update_layout(margin=dict(l=8, r=56, t=12), bargap=0.35)
     show(fig, key="imp_fig")

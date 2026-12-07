@@ -2,8 +2,8 @@ import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
 
-from dashboard.common import (INK_2, SEQ_LIGHT, SERIES, REPO_URL, footer, key_findings,
-                              models_only, naive_row, require_data, section, show, style_fig)
+from dashboard.common import (REPO_URL, SERIES, footer, key_findings, models_only,
+                              naive_row, require_data, section, show, style_fig, theme_color)
 
 res = require_data()
 d, split = res["data"], res["split"]
@@ -55,7 +55,7 @@ with right:
     fig.add_trace(go.Scatter(x=g["Year"], y=g["Mean"] + g["Std"], line=dict(width=0),
                              hoverinfo="skip", showlegend=False))
     fig.add_trace(go.Scatter(x=g["Year"], y=g["Mean"] - g["Std"], fill="tonexty",
-                             fillcolor="rgba(204,227,253,0.55)", line=dict(width=0),
+                             fillcolor=theme_color("seq_light"), line=dict(width=0),
                              name="±1 standard deviation", hoverinfo="skip"))
     fig.add_trace(go.Scatter(x=g["Year"], y=g["Mean"], name="Mean", mode="lines",
                              line=dict(color=SERIES[0], width=2.5),
@@ -64,9 +64,10 @@ with right:
                              line=dict(color=SERIES[1], width=2),
                              hovertemplate="%{x}: median %{y:.2f}%<extra></extra>"))
     for yr, label in [(2008, "Financial crisis"), (2020, "COVID-19")]:
-        fig.add_vline(x=yr, line=dict(color="#c2c2c2", width=1))
+        fig.add_vline(x=yr, line=dict(color=theme_color("axis"), width=1))
         fig.add_annotation(x=yr, y=1, yref="paper", text=label, showarrow=False, xanchor="left",
-                           xshift=4, yanchor="top", font=dict(size=11, color=INK_2))
+                           xshift=4, yanchor="top",
+                           font=dict(size=11, color=theme_color("ink_2")))
     style_fig(fig, height=400, y_title="Unemployment rate (%)")
     fig.update_layout(hovermode="x unified")
     show(fig, key="global")

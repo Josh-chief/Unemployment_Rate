@@ -2,8 +2,8 @@ import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
 
-from dashboard.common import (INK, INK_2, SEQ_LIGHT, SEQ_MID, SERIES, footer, load_panel,
-                              require_data, section, show, style_fig)
+from dashboard.common import (SERIES, footer, load_panel, require_data, section, show,
+                              style_fig, theme_color)
 
 res = require_data()
 panel = load_panel()
@@ -63,7 +63,7 @@ else:
             last = s.iloc[-1]
             fig.add_annotation(x=last["Year"], y=last[col], text=f"{last[col]:.1f}%",
                                showarrow=False, xanchor="left", xshift=6,
-                               font=dict(size=11, color=INK))
+                               font=dict(size=11, color=theme_color("ink")))
     style_fig(fig, height=440, y_title="Unemployment rate (% of labour force)")
     fig.update_layout(hovermode="x unified", margin=dict(r=48))
     show(fig, key="trend")
@@ -102,12 +102,12 @@ with left:
         x=top[col], y=top["Country"], orientation="h",
         marker=dict(color=SERIES[0], cornerradius=4),
         text=[f"{v:.1f}%" for v in top[col]], textposition="outside", cliponaxis=False,
-        textfont=dict(color=INK_2, size=11),
+        textfont=dict(color=theme_color("ink_2"), size=11),
         hovertemplate="<b>%{y}</b>: %{x:.2f}%<extra></extra>"))
     style_fig(fig, height=500, x_title="Unemployment rate (%)", legend=False)
     fig.update_layout(bargap=0.28, margin=dict(r=48))
     fig.update_yaxes(showgrid=False, categoryorder="array", categoryarray=list(top["Country"])[::-1])
-    fig.update_xaxes(showgrid=True, gridcolor="#e7e7e7")
+    fig.update_xaxes(showgrid=True, gridcolor=theme_color("grid"))
     show(fig, key="rank")
     st.caption(f"{side} 15 of {snap['Country'].nunique()} countries in {year} "
                f"({mode.lower()} values; aggregates excluded).")
@@ -119,12 +119,14 @@ with right:
     fig = go.Figure()
     fig.add_trace(go.Scatter(x=q.index, y=q[0.9], line=dict(width=0), hoverinfo="skip",
                              showlegend=False))
-    fig.add_trace(go.Scatter(x=q.index, y=q[0.1], fill="tonexty", fillcolor=SEQ_LIGHT,
+    fig.add_trace(go.Scatter(x=q.index, y=q[0.1], fill="tonexty",
+                             fillcolor=theme_color("seq_light"),
                              line=dict(width=0), name="10th–90th percentile",
                              hoverinfo="skip"))
     fig.add_trace(go.Scatter(x=q.index, y=q[0.75], line=dict(width=0), hoverinfo="skip",
                              showlegend=False))
-    fig.add_trace(go.Scatter(x=q.index, y=q[0.25], fill="tonexty", fillcolor=SEQ_MID,
+    fig.add_trace(go.Scatter(x=q.index, y=q[0.25], fill="tonexty",
+                             fillcolor=theme_color("seq_mid"),
                              line=dict(width=0), name="25th–75th percentile",
                              hoverinfo="skip"))
     fig.add_trace(go.Scatter(x=q.index, y=q[0.5], name="Median country", mode="lines",

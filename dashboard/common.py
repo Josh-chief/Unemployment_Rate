@@ -24,7 +24,6 @@ INK, INK_2, GRID, AXIS = "#191919", "#666666", "#e7e7e7", "#c2c2c2"
 BASELINE = "#3d3d3d"  # the naive forecast: neutral ink, not a categorical hue
 MODEL_ORDER = ["Stacked Ensemble", "Elastic Net", "XGBoost", "Random Forest", "SVR (RBF)"]
 NAIVE = "Naive (last value)"
-MODEL_COLORS = {m: SERIES[i] for i, m in enumerate(MODEL_ORDER)} | {NAIVE: BASELINE}
 SEQ_LIGHT, SEQ_MID = "#cce3fd", "#84b9f3"
 FONT = 'system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif'
 
@@ -69,6 +68,27 @@ def models_only(res: dict) -> pd.DataFrame:
 def naive_row(res: dict) -> pd.Series:
     lb = leaderboard(res)
     return lb[lb["Is baseline"]].iloc[0]
+
+
+def theme_color(name: str) -> str:
+    dark = st.session_state.get("dark_mode", False)
+    colors = {
+        "ink": "#e6edf3" if dark else INK,
+        "ink_2": "#a8b3c2" if dark else INK_2,
+        "grid": "#303945" if dark else GRID,
+        "axis": "#637080" if dark else AXIS,
+        "baseline": "#a6afbb" if dark else BASELINE,
+        "surface": "#161b22" if dark else "#ffffff",
+        "wash": "#1f2937" if dark else "#f6f8fb",
+        "seq_light": "rgba(37,125,224,0.18)" if dark else SEQ_LIGHT,
+        "seq_mid": "rgba(37,125,224,0.32)" if dark else SEQ_MID,
+    }
+    return colors[name]
+
+
+def model_colors() -> dict[str, str]:
+    return {**{m: SERIES[i] for i, m in enumerate(MODEL_ORDER)},
+            NAIVE: theme_color("baseline")}
 
 
 # ---------------------------------------------------------------- findings
@@ -140,22 +160,27 @@ def key_findings(res: dict) -> list[tuple[str, str]]:
 # ---------------------------------------------------------------- styling
 def style_fig(fig: go.Figure, height: int = 420, x_title: str | None = None,
               y_title: str | None = None, legend: bool = True) -> go.Figure:
+    surface = theme_color("surface")
     fig.update_layout(
-        template="none", height=height, paper_bgcolor="white", plot_bgcolor="white",
-        font=dict(family=FONT, size=13, color=INK),
+        template="none", height=height, paper_bgcolor=surface, plot_bgcolor=surface,
+        font=dict(family=FONT, size=13, color=theme_color("ink")),
         margin=dict(l=8, r=16, t=36 if legend else 12, b=8),
         showlegend=legend,
         legend=dict(orientation="h", yanchor="bottom", y=1.02, x=0, xanchor="left",
-                    font=dict(color=INK_2, size=12), bgcolor="rgba(0,0,0,0)", title=None),
-        hoverlabel=dict(bgcolor="white", bordercolor=GRID, font=dict(family=FONT, color=INK)),
+                    font=dict(color=theme_color("ink_2"), size=12),
+                    bgcolor="rgba(0,0,0,0)", title=None),
+        hoverlabel=dict(bgcolor=surface, bordercolor=theme_color("grid"),
+                        font=dict(family=FONT, color=theme_color("ink"))),
     )
     fig.update_xaxes(title=x_title, automargin=True, title_standoff=10, showgrid=False,
-                     showline=True, linecolor=AXIS,
-                     ticks="outside", tickcolor=AXIS, tickfont=dict(color=INK_2),
-                     title_font=dict(color=INK_2, size=12), zeroline=False)
+                     showline=True, linecolor=theme_color("axis"),
+                     ticks="outside", tickcolor=theme_color("axis"),
+                     tickfont=dict(color=theme_color("ink_2")),
+                     title_font=dict(color=theme_color("ink_2"), size=12), zeroline=False)
     fig.update_yaxes(title=y_title, automargin=True, title_standoff=10, showgrid=True,
-                     gridcolor=GRID, gridwidth=1, showline=False,
-                     tickfont=dict(color=INK_2), title_font=dict(color=INK_2, size=12),
+                     gridcolor=theme_color("grid"), gridwidth=1, showline=False,
+                     tickfont=dict(color=theme_color("ink_2")),
+                     title_font=dict(color=theme_color("ink_2"), size=12),
                      zeroline=False)
     return fig
 
@@ -178,7 +203,8 @@ def callout(text: str, tone: str = "info") -> None:
 
 CSS = """
 <style>
-:root { --ink:#191919; --ink-2:#5f6368; --line:#e6e8eb; --accent:#257de0; --wash:#f6f8fb; }
+:root { --ink:#191919; --ink-2:#5f6368; --line:#e6e8eb; --accent:#257de0;
+        --wash:#f6f8fb; --surface:#fff; }
 html, body, [class*="css"] { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
 .block-container { max-width: 1180px; padding-top: 4.2rem; padding-bottom: 4rem; }
 h1, h2, h3 { letter-spacing: -0.015em; color: var(--ink); }
@@ -193,7 +219,7 @@ h1, h2, h3 { letter-spacing: -0.015em; color: var(--ink); }
 h2.section-title, [data-testid="stMarkdownContainer"] h2.section-title { font-size: 1.45rem !important;
   font-weight: 700; margin: 0 0 .2rem 0; padding: 0 !important; line-height: 1.3; }
 .spacer { height: 1.6rem; }
-[data-testid="stMetric"] { background: #fff; border: 1px solid var(--line) !important;
+[data-testid="stMetric"] { background: var(--surface); border: 1px solid var(--line) !important;
                            border-radius: 14px; padding: 1rem 1.1rem; }
 [data-testid="stMetricLabel"] p { color: var(--ink-2); font-size: .86rem; font-weight: 500; }
 [data-testid="stMetricValue"] { font-size: 1.85rem; font-weight: 700; color: var(--ink); }
@@ -209,7 +235,7 @@ h2.section-title, [data-testid="stMarkdownContainer"] h2.section-title { font-si
 .callout-warn { background: #fff8eb; border-color: #f6dfb0; }
 .callout-good { background: #eefaf1; border-color: #c4e8cd; }
 .step { border: 1px solid var(--line); border-radius: 14px; padding: 1.05rem 1.15rem; height: 100%;
-        background: #fff; }
+        background: var(--surface); }
 .step .k { font-size: .75rem; font-weight: 650; color: var(--accent); text-transform: uppercase;
            letter-spacing: .07em; }
 .step .t { font-weight: 650; margin: .25rem 0 .35rem 0; }
@@ -220,6 +246,82 @@ h2.section-title, [data-testid="stMarkdownContainer"] h2.section-title { font-si
 .foot a { color: var(--ink-2); }
 .chip { display:inline-block; padding:.12rem .55rem; border-radius:999px; font-size:.8rem;
         border:1px solid var(--line); color: var(--ink-2); margin-right:.3rem; }
+.st-key-theme_toggle { position:fixed; top:.35rem; right:1.75rem; width:auto; z-index:1001; }
+.st-key-theme_toggle button { min-height:2rem; width:2rem; padding:0; border:0;
+  color:#e5806c; background:transparent; }
+.st-key-theme_toggle button [data-testid="stIconMaterial"] { font-size:13px; }
+.st-key-theme_toggle button:hover { color:#f3a18d; background:rgba(255,255,255,.08); }
+.st-key-theme_toggle button p {
+  position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden;
+  clip:rect(0,0,0,0); white-space:nowrap; border:0;
+}
+[data-testid="stHeader"] { z-index:1000 !important; }
+</style>
+"""
+
+DARK_CSS = """
+<style>
+:root {
+  color-scheme: dark;
+  --ink:#e6edf3; --ink-2:#a8b3c2; --line:#303945; --accent:#70b7ff;
+  --wash:#1f2937; --surface:#161b22;
+}
+.stApp {
+  --primary-color:#70b7ff;
+  --background-color:#0e1117;
+  --secondary-background-color:#161b22;
+  --text-color:#e6edf3;
+  --border-color:#303945;
+  background-color:#0e1117;
+  color:#e6edf3;
+}
+[data-testid="stAppViewContainer"] { background-color:#0e1117; }
+[data-testid="stHeader"] {
+  height:46px; min-height:46px; background:#0b0b0b;
+  border-bottom:1px solid #252525;
+}
+[data-testid="stToolbar"] { height:45px; min-height:45px; padding-left:8px; }
+[data-testid="stTopNavLinkContainer"] { height:45px; }
+[data-testid="stTopNavLink"] {
+  position:relative; height:45px; padding:0 .7rem; border-radius:0 !important;
+  background:transparent !important; color:#bdbdbd !important; font-size:.72rem;
+}
+[data-testid="stTopNavLink"] span { color:inherit !important; }
+[data-testid="stTopNavLink"][aria-current="page"] {
+  color:#f2f2f2 !important; border-bottom:0;
+}
+[data-testid="stTopNavLink"][aria-current="page"]::after {
+  content:""; position:absolute; left:.7rem; right:.7rem; bottom:2px;
+  height:2px; background:#00d7a4;
+}
+[data-testid="stTopNavLink"]:hover { color:#fff !important; }
+[data-testid="stPageLink-NavLink"] {
+  color:#e6edf3 !important; text-decoration:none !important;
+}
+[data-testid="stPageLink-NavLink"] [data-testid="stMarkdownContainer"],
+[data-testid="stPageLink-NavLink"] strong {
+  color:#e6edf3 !important;
+}
+[data-testid="stPageLink-NavLink"] [data-testid="stIconMaterial"] {
+  color:#70b7ff !important;
+}
+[data-testid="stPageLink-NavLink"]:hover,
+[data-testid="stPageLink-NavLink"]:hover [data-testid="stIconMaterial"] {
+  color:#9bd1ff !important;
+}
+[data-testid="stPageLink-NavLink"]:focus-visible {
+  outline:2px solid #70b7ff; outline-offset:3px; border-radius:4px;
+}
+[data-testid="stSidebar"] { background-color:#111720; }
+[data-testid="stMetric"], .step { background:var(--surface); }
+[data-testid="stMetricDelta"]:not(:has(svg)) {
+  color:#d5dde7 !important; background:rgba(148,163,184,.16) !important;
+}
+[data-testid="stMetricDelta"]:not(:has(svg)) > div {
+  color:#d5dde7 !important; font-weight:600;
+}
+.callout-warn { background:#332713; border-color:#66502b; }
+.callout-good { background:#183122; border-color:#315a40; }
 </style>
 """
 

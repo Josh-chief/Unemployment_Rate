@@ -3,7 +3,7 @@
 **An empirical comparison of machine learning and statistical baselines for early prediction of national unemployment rates, evaluated by rolling-origin backtesting from 2010 to 2024.**
 
 Joshua Ngumi · Project
-Dashboard: run locally with `streamlit run app.py` or deploy to [Streamlit Community Cloud](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app).
+Dashboard: run locally with `streamlit run app.py` or deploy to [Streamlit Community Cloud](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app). Use the sidebar toggle to switch dark mode.
 
 ---
 
