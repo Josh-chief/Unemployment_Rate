@@ -246,7 +246,7 @@ h2.section-title, [data-testid="stMarkdownContainer"] h2.section-title { font-si
 .foot a { color: var(--ink-2); }
 .chip { display:inline-block; padding:.12rem .55rem; border-radius:999px; font-size:.8rem;
         border:1px solid var(--line); color: var(--ink-2); margin-right:.3rem; }
-.st-key-theme_toggle { position:fixed; top:.35rem; right:1.75rem; width:auto; z-index:1001; }
+.st-key-theme_toggle { position:fixed; top:.35rem; left:435px; right:auto; width:auto; z-index:1001; }
 .st-key-theme_toggle button { min-height:2rem; width:2rem; padding:0; border:0;
   color:#e5806c; background:transparent; }
 .st-key-theme_toggle button [data-testid="stIconMaterial"] { font-size:13px; }
@@ -256,6 +256,9 @@ h2.section-title, [data-testid="stMarkdownContainer"] h2.section-title { font-si
   clip:rect(0,0,0,0); white-space:nowrap; border:0;
 }
 [data-testid="stHeader"] { z-index:1000 !important; }
+@media (max-width:480px) {
+  .st-key-theme_toggle { left:auto; right:1.75rem; }
+}
 </style>
 """
 
@@ -282,6 +285,7 @@ DARK_CSS = """
 }
 [data-testid="stToolbar"] { height:45px; min-height:45px; padding-left:8px; }
 [data-testid="stTopNavLinkContainer"] { height:45px; }
+.st-key-theme_toggle { left:475px; }
 [data-testid="stTopNavLink"] {
   position:relative; height:45px; padding:0 .7rem; border-radius:0 !important;
   background:transparent !important; color:#bdbdbd !important; font-size:.72rem;
